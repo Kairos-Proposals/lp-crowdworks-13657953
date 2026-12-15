@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | NextStream様 業務自動化システム開発</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0D1B2A;
+    --mid:#17344A;
+    --aqua:#2EC4B6;
+    --cyan:#8FE9E3;
+    --amber:#FF9F1C;
+    --paper:#F5F7F6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--navy);
+    background:var(--paper);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.en{
+    font-family:'Space Grotesk',sans-serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--navy) 0%, var(--mid) 60%, #123145 100%);
+    color:var(--paper);
+    padding:100px 0 140px;
+    overflow:hidden;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-10%;
+    left:-10%;
+    width:120%;
+    height:40%;
+    background:radial-gradient(ellipse at center, rgba(46,196,182,0.18) 0%, rgba(46,196,182,0) 70%);
+  }
+  .scatter{
+    position:absolute;
+    width:10px;height:10px;
+    background:rgba(244,247,246,0.5);
+    border:1px solid rgba(143,233,227,0.6);
+    border-radius:2px;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    width:100%;
+  }
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:0.12em;
+    border:1px solid var(--cyan);
+    color:var(--cyan);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .hero h1{
+    font-size:clamp(32px,5.2vw,58px);
+    font-weight:700;
+    line-height:1.35;
+    max-width:780px;
+    margin-bottom:24px;
+  }
+  .hero h1 span{
+    color:var(--aqua);
+  }
+  .hero p.lead{
+    font-size:16px;
+    max-width:560px;
+    color:rgba(244,247,246,0.82);
+    margin-bottom:40px;
+  }
+  .flow-visual{
+    position:relative;
+    height:160px;
+    max-width:620px;
+    margin-top:30px;
+  }
+  .node{
+    position:absolute;
+    width:14px;height:14px;
+    background:var(--aqua);
+    border-radius:50%;
+    box-shadow:0 0 14px rgba(46,196,182,0.8);
+  }
+  .flow-line{
+    position:absolute;
+    height:2px;
+    background:linear-gradient(90deg, rgba(143,233,227,0.1), var(--cyan), rgba(143,233,227,0.1));
+    top:50%;
+    left:0;
+    width:100%;
+  }
+  .from-kairos{
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:rgba(244,247,246,0.6);
+    margin-top:36px;
+    font-family:'Space Grotesk',sans-serif;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:100px 0;
+  }
+  .section-tag{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    letter-spacing:0.18em;
+    color:var(--aqua);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-title{
+    font-size:clamp(26px,3.6vw,38px);
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:18px;
+    max-width:720px;
+  }
+  .section-desc{
+    font-size:15.5px;
+    color:#3c4b55;
+    max-width:620px;
+    margin-bottom:56px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--paper);
+  }
+  .issue-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .issue-card{
+    background:#fff;
+    border:1px solid #e3e8e8;
+    border-left:4px solid var(--amber);
+    padding:26px 24px;
+    border-radius:4px;
+  }
+  .issue-card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    color:var(--amber);
+    letter-spacing:0.1em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .issue-card p{
+    font-size:14.5px;
+    color:#33424b;
+  }
+  .punchline{
+    margin-top:50px;
+    padding:36px;
+    background:var(--navy);
+    color:var(--paper);
+    border-radius:8px;
+    font-size:17px;
+    line-height:1.9;
+  }
+  .punchline strong{
+    color:var(--cyan);
+  }
+
+  /* ===== VALUE ===== */
+  .value{
+    background:linear-gradient(180deg,#0F2232 0%, var(--mid) 100%);
+    color:var(--paper);
+  }
+  .value .section-title{color:var(--paper);}
+  .value .section-desc{color:rgba(244,247,246,0.75);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:24px;
+  }
+  .value-card{
+    background:rgba(244,247,246,0.04);
+    border:1px solid rgba(143,233,227,0.25);
+    padding:32px 26px;
+    border-radius:10px;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    background:rgba(143,233,227,0.08);
+  }
+  .value-card .icon{
+    width:42px;height:42px;
+    border-radius:50%;
+    border:2px solid var(--aqua);
+    margin-bottom:20px;
+    position:relative;
+  }
+  .value-card .icon::before,.value-card .icon::after{
+    content:"";
+    position:absolute;
+    background:var(--aqua);
+  }
+  .icon-flow::before{width:18px;height:2px;top:14px;left:10px;}
+  .icon-flow::after{width:2px;height:18px;top:10px;left:14px;}
+  .icon-gear{border-radius:8px;}
+  .icon-gear::before{width:20px;height:20px;border:2px solid var(--amber);border-radius:50%;top:9px;left:9px;background:transparent;}
+  .icon-chat::before{width:24px;height:14px;top:12px;left:7px;border-radius:4px;background:transparent;border:2px solid var(--aqua);}
+  .icon-step::before{width:8px;height:8px;top:16px;left:8px;border-radius:2px;}
+  .icon-step::after{width:8px;height:8px;top:16px;left:24px;border-radius:2px;background:var(--cyan);}
+
+  .value-card h3{
+    font-size:18px;
+    margin-bottom:12px;
+    color:var(--paper);
+  }
+  .value-card p{
+    font-size:14px;
+    color:rgba(244,247,246,0.7);
+  }
+
+  /* ===== PROCESS ===== */
+  .process{
+    background:var(--paper);
+  }
+  .timeline{
+    position:relative;
+    margin-top:20px;
+    padding-left:28px;
+    border-left:2px solid var(--aqua);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:46px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-35px;
+    top:4px;
+    width:12px;height:12px;
+    background:var(--navy);
+    border:2px solid var(--aqua);
+    border-radius:50%;
+  }
+  .tl-item .phase{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--amber);
+    display:block;
+    margin-bottom:6px;
+  }
+  .tl-item h3{
+    font-size:19px;
+    margin-bottom:8px;
+    color:var(--navy);
+  }
+  .tl-item p{
+    font-size:14.5px;
+    color:#44525a;
+    max-width:560px;
+  }
+  .goal-note{
+    margin-top:50px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:#fff;
+    border:1px dashed var(--aqua);
+    padding:20px 24px;
+    border-radius:8px;
+    font-size:14px;
+    color:#2a3940;
+  }
+  .goal-note .dot{
+    width:10px;height:10px;background:var(--amber);border-radius:50%;flex-shrink:0;
+  }
+
+  /* ===== CTA ===== */
+  .cta{
+    position:relative;
+    background:radial-gradient(ellipse at top left, var(--mid) 0%, var(--navy) 70%);
+    color:var(--paper);
+    text-align:center;
+    padding:120px 0;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;
+    width:500px;height:500px;
+    background:radial-gradient(circle, rgba(46,196,182,0.2), transparent 70%);
+    top:-200px;right:-150px;
+  }
+  .cta h2{
+    font-size:clamp(26px,4vw,40px);
+    margin-bottom:20px;
+    position:relative;
+    z-index:2;
+  }
+  .cta p{
+    color:rgba(244,247,246,0.78);
+    max-width:520px;
+    margin:0 auto 40px;
+    position:relative;
+    z-index:2;
+    font-size:15.5px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--amber);
+    color:var(--navy);
+    font-weight:700;
+    padding:18px 48px;
+    border-radius:999px;
+    font-size:16px;
+    letter-spacing:0.03em;
+    position:relative;
+    z-index:2;
+    box-shadow:0 10px 30px rgba(255,159,28,0.35);
+    transition:transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .cta-footer{
+    margin-top:56px;
+    font-size:12.5px;
+    color:rgba(244,247,246,0.4);
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:0.05em;
+    position:relative;
+    z-index:2;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:760px){
+    .issue-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+    .hero{padding:80px 0 100px;}
+    .flow-visual{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="scatter" style="top:12%;left:8%;transform:rotate(12deg);"></div>
+  <div class="scatter" style="top:22%;left:20%;transform:rotate(-8deg);"></div>
+  <div class="scatter" style="top:8%;left:32%;transform:rotate(25deg);"></div>
+  <div class="scatter" style="top:30%;left:14%;transform:rotate(-20deg);"></div>
+  <div class="scatter" style="top:18%;left:40%;transform:rotate(5deg);"></div>
+  <div class="scatter" style="top:36%;left:28%;transform:rotate(-14deg);"></div>
+  <div class="scatter" style="top:6%;left:18%;transform:rotate(30deg);"></div>
+  <div class="scatter" style="top:40%;left:6%;transform:rotate(18deg);"></div>
+
+  <div class="wrap hero-inner">
+    <span class="badge en">PROPOSAL FROM KAIROS</span>
+    <h1>散らばった表を、<br><span>ひとつのストリーム</span>へ。<br>NextStream様の業務を、整流する。</h1>
+    <p class="lead">
+      Excelで積み上がった案件管理を、同時編集・自動集計・通知までを備えた専用Webアプリへ。
+      本提案書は、NextStream様の募集内容を拝見したKairosより作成いたしました。
+    </p>
+
+    <div class="flow-visual">
+      <div class="flow-line"></div>
+      <div class="node" style="top:40%;left:2%;"></div>
+      <div class="node" style="top:60%;left:22%;"></div>
+      <div class="node" style="top:35%;left:45%;"></div>
+      <div class="node" style="top:55%;left:68%;"></div>
+      <div class="node" style="top:45%;left:90%;"></div>
+    </div>
+
+    <p class="from-kairos">KAIROS — Web制作・システム開発チーム</p>
+  </div>
+</section>
+
+<!-- UNDERSTANDING -->
+<section class="understand">
+  <div class="wrap">
+    <span class="section-tag">Understanding</span>
+    <h2 class="section-title">「表」が仕事の流れを止めはじめている、という課題。</h2>
+    <p class="section-desc">
+      募集内容を拝見し、NextStream様が直面している状況を次のように理解しました。
+      これはツールの不便さというより、「事業成長のスピードに、管理の仕組みが追いついていない」状態だと考えています。
+    </p>
+
+    <div class="issue-grid">
+      <div class="issue-card">
+        <span class="num">ISSUE 01</span>
+        <p>複数人が同時に編集できず、リアルタイムな情報共有ができていない。誰かが開いている間、他の人は待つしかない。</p>
+      </div>
+      <div class="issue-card">
+        <span class="num">ISSUE 02</span>
+        <p>関数の破損・ファイルの先祖返り・入力ミスが、気づかぬうちにデータの信頼性を蝕んでいる。</p>
+      </div>
+      <div class="issue-card">
+        <span class="num">ISSUE 03</span>
+        <p>集計やステータス更新が手作業に依存し、業務が特定の担当者に偏る「属人化」が進んでいる。</p>
+      </div>
+      <div class="issue-card">
+        <span class="num">ISSUE 04</span>
+        <p>フルスクラッチかノーコードか、最適解が見えづらい。技術選定そのものに意思決定コストがかかっている。</p>
+      </div>
+    </div>
+
+    <div class="punchline">
+      だからこそ私たちがまず提案したいのは、<strong>「機能を作ること」の前に「業務フローを一緒に整理すること」</strong>です。
+      現行Excelの構造をそのままDB化するのではなく、どの情報が誰にとって本当に必要かを棚卸しした上で、
+      <strong>最小の学習コストで、最大の自動化効果</strong>が出る設計をご提案します。
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value">
+  <div class="wrap">
+    <span class="section-tag">What Kairos Provides</span>
+    <h2 class="section-title">Kairosが提供できる価値</h2>
+    <p class="section-desc">
+      単なる受託開発ではなく、「業務の流れ」を設計するパートナーとして伴走します。
+    </p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="icon icon-flow"></div>
+        <h3>業務フローの可視化設計</h3>
+        <p>現行Excelの項目・運用ルールをヒアリングし、画面遷移と権限設計に落とし込んだ上で開発に着手します。思い込みでの実装は行いません。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon icon-gear"></div>
+        <h3>最適な技術選定</h3>
+        <p>スクラッチ（Laravel／Next.js等）とノーコード（kintone等）、双方の経験を踏まえ、保守性・コスト・拡張性のバランスから構成をご提案します。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon icon-step"></div>
+        <h3>段階的リリース設計</h3>
+        <p>一括移行によるリスクを避け、「案件登録→検索・絞込→通知・自動化→帳票/ダッシュボード」の順で、使いながら育てる開発を行います。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon icon-chat"></div>
+        <h3>こまめな進捗共有</h3>
+        <p>チャットツールでの週次〜随時報告を徹底し、仕様の揺れや認識齟齬を早期に解消。「連携が取りやすい」をプロセスで証明します。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon icon-flow"></div>
+        <h3>リリース後の伴走</h3>
+        <p>納品して終わりにせず、運用開始後の微調整・ステータス自動化のチューニング・保守対応まで見据えたご提案を行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <span class="section-tag">Process &amp; Schedule</span>
+    <h2 class="section-title">進め方・スケジュールイメージ</h2>
+    <p class="section-desc">
+      2027年1月末のご希望納期から逆算し、以下のような段階リリース型の進行を想定しています。詳細は面談にて現行Excelを拝見しながら調整します。
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="phase en">STEP 01 — Discovery</span>
+        <h3>業務ヒアリング・要件整理</h3>
+        <p>現行Excelフォーマット、ダミーデータ、運用ルールを共有いただき、権限設計・項目設計・自動化対象を整理します。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase en">STEP 02 — Design</span>
+        <h3>画面設計・技術選定のご提案</h3>
+        <p>スクラッチ／ノーコードの比較見積りを含め、画面ワイヤーフレームと概算お見積りをご提示します。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase en">STEP 03 — Build (Phase 1)</span>
+        <h3>基盤機能の開発</h3>
+        <p>ログイン・権限管理、案件登録・検索・絞込など、まず業務の「土台」となる部分から実装・リリースします。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase en">STEP 04 — Build (Phase 2)</span>
+        <h3>自動化・通知・帳票機能の実装</h3>
+        <p>期限アラート、ステータス自動更新、CSV出力・帳票自動生成、ダッシュボード集計グラフを順次追加します。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase en">STEP 05 — Launch</span>
+        <h3>本稼働・運用サポート</h3>
+        <p>全社展開後も、操作フィードバックを反映しながら微調整。必要に応じて保守契約へ移行します。</p>
+      </div>
+    </div>
+
+    <div class="goal-note">
+      <span class="dot"></span>
+      <span>希望納期（2027年1月末）までの期間に余裕があるため、Phase 1を早期にリリースし、実運用のフィードバックを得ながら後続機能を磨き込む進め方をおすすめします。</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>まずは、現行Excelを見せてください。</h2>
+    <p>
+      契約前に共有いただけるとのこと、ぜひ拝見した上で、貴社の業務フローに即した構成・概算お見積りをご提示いたします。
+      「ノーコードか、開発か」の判断材料としても、まずは一度お話しさせてください。
+    </p>
+    <a href="#" class="btn">Kairosに相談する</a>
+    <div class="cta-footer">KAIROS / Web制作・システム開発チーム — NextStream様 ご提案書</div>
+  </div>
+</section>
+
+</body>
+</html>
